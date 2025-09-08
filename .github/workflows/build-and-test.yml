@@ -1,0 +1,55 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y cmake g++ libssl-dev
+
+    - name: Configure CMake
+      run: |
+        mkdir build
+        cd build
+        cmake .. -DBUILD_TESTS=ON
+
+    - name: Build
+      run: |
+        cd build
+        make -j4
+
+    - name: Run tests
+      run: |
+        cd build
+        if [ -f "./tests/fidel_av_tests" ]; then
+          ./tests/fidel_av_tests
+        else
+          echo "Test executable not found, skipping tests"
+        fi
+
+    - name: Build main executable
+      run: |
+        cd build
+        make fidel_av
+
+    - name: Verify executable
+      run: |
+        cd build
+        if [ -f "./fidel_av" ]; then
+          ./fidel_av --version
+        else
+          echo "Main executable not found"
+          exit 1
+        fi

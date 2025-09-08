@@ -1,0 +1,42 @@
+[
+    {
+        "id": "test_pattern_1",
+        "name": "Test Pattern DEADBEEF",
+        "pattern": "DE AD BE EF",
+        "description": "Test signature pattern for demonstration purposes only",
+        "severity": "LOW",
+        "created_at": "2024-01-01T00:00:00Z"
+    },
+    {
+        "id": "test_pattern_2",
+        "name": "Test Pattern CAFEBABE",
+        "pattern": "CA FE BA BE",
+        "description": "Another test signature pattern for Java class files",
+        "severity": "MEDIUM",
+        "created_at": "2024-01-01T00:00:00Z"
+    },
+    {
+        "id": "test_pattern_3",
+        "name": "Test Pattern 12345678",
+        "pattern": "12 34 56 78",
+        "description": "Test pattern with sequential bytes",
+        "severity": "LOW",
+        "created_at": "2024-01-01T00:00:00Z"
+    },
+    {
+        "id": "test_pattern_4",
+        "name": "Test Pattern with Wildcards",
+        "pattern": "AA ?? BB ?? CC",
+        "description": "Test pattern with wildcard bytes (??)",
+        "severity": "MEDIUM",
+        "created_at": "2024-01-01T00:00:00Z"
+    },
+    {
+        "id": "test_pattern_5",
+        "name": "Test Pattern FFFFFFFF",
+        "pattern": "FF FF FF FF",
+        "description": "Test pattern with all high bytes",
+        "severity": "LOW",
+        "created_at": "2024-01-01T00:00:00Z"
+    }
+]
